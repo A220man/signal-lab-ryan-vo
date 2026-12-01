@@ -3,7 +3,62 @@
   "id": 1,
   "clientId": "signal-lab-backend",
   "authenticationFlowBindings": {},
-  "users": [],
+  "users": [
+    {
+      "username": "admin_user",
+      "email": "admin@test.com",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realm_roles": [
+        "admin"
+      ],
+      "groups": [
+        "admins"
+      ]
+    },
+    {
+      "username": "operator_user",
+      "email": "operator@test.com",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "operator123",
+          "temporary": false
+        }
+      ],
+      "realm_roles": [
+        "operator"
+      ],
+      "groups": [
+        "operators"
+      ]
+    },
+    {
+      "username": "viewer_user",
+      "email": "viewer@test.com",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "viewer123",
+          "temporary": false
+        }
+      ],
+      "realm_roles": [
+        "viewer"
+      ],
+      "groups": [
+        "viewers"
+      ]
+    }
+  ],
   "credentials": {},
   "discovery": [
     {
@@ -23,9 +78,18 @@
       "secret": "signal-lab-backend-secret",
       "protocol": "openid-connect",
       "publicClient": false,
-      "redirectUris": ["http://localhost:3000/auth/callback", "http://localhost:8000/api/auth/callback"],
-      "postLogoutRedirectUris": ["http://localhost:3000", "http://localhost:8000"],
-      "webOrigins": ["http://localhost:3000", "http://localhost:8000"],
+      "redirectUris": [
+        "http://localhost:3000/auth/callback",
+        "http://localhost:8000/api/auth/callback"
+      ],
+      "postLogoutRedirectUris": [
+        "http://localhost:3000",
+        "http://localhost:8000"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:8000"
+      ],
       "authorizationServicesSettings": {
         "onLogin": "LOGIN",
         "onLogout": "LOGOUT"
@@ -49,7 +113,32 @@
       "fullScopeAllowed": true
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "viewers",
+      "roles": [
+        {
+          "name": "viewer"
+        }
+      ]
+    },
+    {
+      "name": "operators",
+      "roles": [
+        {
+          "name": "operator"
+        }
+      ]
+    },
+    {
+      "name": "admins",
+      "roles": [
+        {
+          "name": "admin"
+        }
+      ]
+    }
+  ],
   "realmPermissions": [],
   "clientPermissions": [],
   "authorizationServers": [],
@@ -57,7 +146,7 @@
   "loginTheme": "default",
   "loginErrorTheme": "default",
   "consentRequired": false,
-  "sessionManagement":  {
+  "sessionManagement": {
     "sessionMax": 0,
     "offlineSessionMax": 0,
     "max": 0
@@ -65,5 +154,19 @@
   "saml": {},
   "oidc": {},
   "adminConsoleLogin": true,
-  "authenticationFlow": "auth-code"
+  "authenticationFlow": "auth-code",
+  "roles": [
+    {
+      "name": "viewer",
+      "description": "Can view signals"
+    },
+    {
+      "name": "operator",
+      "description": "Can operate on signals"
+    },
+    {
+      "name": "admin",
+      "description": "Full admin access"
+    }
+  ]
 }
