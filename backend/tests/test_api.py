@@ -302,3 +302,46 @@ class TestSignalAPI:
         assert len(response.json()) == 10
         response = client.get("/api/signals?skip=10&limit=10")
         assert len(response.json()) >= 5
+
+class TestAuthAPI:
+    """Tests for Keycloak OIDC authentication endpoints."""
+
+    def test_login_redirect(self):
+        """Test that login endpoint redirects to Keycloak auth page with PKCE."""
+        from fastapi.testclient import TestClient
+        from backend.app.main import app
+        client = TestClient(app, follow_redirects=False)
+        resp = client.get('/api/auth/login')
+        assert resp.status_code == 307
+        location = resp.headers.get('location', '')
+        assert 'keycloak' in location.lower() or 'auth' in location.lower()
+        assert 'code_challenge' in location
+
+    def test_callback_missing_code(self):
+        """Test that callback returns 400 when no authorization code provided."""
+        from fastapi.testclient import TestClient
+        from backend.app.main import app
+        client = TestClient(app, follow_redirects=False)
+        resp = client.get('/api/auth/callback')
+        assert resp.status_code == 400
+
+    def test_me_without_auth(self):
+        """Test that me endpoint returns 401 without session cookie."""
+        from fastapi.testclient import TestClient
+        from backend.app.main import app
+        client = TestClient(app)
+        resp = client.get('/api/auth/me')
+        assert resp.status_code == 401
+
+    def test_logout(self):
+        """Test that logout clears session cookie and redirects to Keycloak."""
+        from fastapi.testclient import TestClient
+        from backend.app.main import app
+        client = TestClient(app)
+        # Set session cookie first
+        client.cookies['signal_lab_session'] = '{"user_id": "test"}'
+        resp = client.get('/api/auth/logout', follow_redirects=False)
+        # Should redirect (307) not 404
+        assert resp.status_code == 307, f'Expected 307, got {resp.status_code}'
+        location = resp.headers.get('location', '')
+        assert 'keycloak' in location.lower() or 'logout' in location.lower()
