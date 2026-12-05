@@ -61,3 +61,26 @@ export interface ExportResponse {
   created_at: string;
   analyses?: AnalysisResponse[];
 }
+
+// Auth types
+export interface LoginResponse {
+  success: boolean;
+  user?: {
+    user_id: string;
+    username: string;
+    email: string;
+    roles: string[];
+  };
+  redirect?: string;
+}
+
+export interface MeResponse {
+  user: {
+    user_id: string;
+    username: string;
+    email: string;
+    roles: string[];
+  };
+}
+
+export type UserRole = 'viewer' | 'operator' | 'admin';

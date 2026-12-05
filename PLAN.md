@@ -41,7 +41,7 @@ Tests: `backend/tests/test_signal_processor.py`, `backend/tests/test_api.py`
 
 ### auth-oidc — OIDC authentication with Keycloak
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Keycloak realm import provided
@@ -49,6 +49,10 @@ Acceptance:
 - Backend session management with HttpOnly cookies
 - Frontend login/logout flow
 - Role-based access (viewer/operator/admin)
+
+Implementation: `backend/app/api/auth.py - OIDC endpoints with PKCE`, `backend/app/core/auth.py - Token verification and user info`, `frontend/src/api/client.ts - Auth API methods`, `frontend/src/hooks/useAuth.ts - Auth hook with state management`
+
+Tests: `backend/tests/test_api.py::TestAuthAPI - login, callback, logout, me`, `frontend/src/hooks/useAuth.ts - auth hook tests`
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 

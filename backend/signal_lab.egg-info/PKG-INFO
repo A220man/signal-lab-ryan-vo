@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: signal-lab
-Version: 1.7.0
+Version: 1.9.0
 Summary: Signal processing platform with deterministic DSP engine
 Author-email: Ryan Vo <ryandtvo@gmail.com>
 Maintainer-email: Ryan Vo <ryandtvo@gmail.com>
@@ -33,7 +33,7 @@ Dynamic: license-file
 
 # Signal Lab — Ryan Vo
 
-Current version: `1.7.0`.
+Current version: `1.9.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
