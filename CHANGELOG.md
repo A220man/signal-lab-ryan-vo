@@ -1,6 +1,20 @@
 # Changelog
 
-## 1.9.0 — work-in-progress checkpoint
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 — work-in-progress checkpoint
+
+### OIDC Authentication with Keycloak
+
+- Added frontend auth API methods (login, logout, me)
+- Added useAuth hook with user state management and role checking
+- Updated App.tsx with login/logout buttons and role-based route protection
+- Backend OIDC authentication already implemented (PKCE flow, token verification, HttpOnly session cookies)
+- Keycloak realm export provided at docker/keycloak/realm-export.json
+
+Known issues: Frontend auth flow not fully tested without running Keycloak instance.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
