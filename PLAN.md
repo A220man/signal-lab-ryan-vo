@@ -41,7 +41,7 @@ Tests: `backend/tests/test_signal_processor.py`, `backend/tests/test_api.py`
 
 ### auth-oidc — OIDC authentication with Keycloak
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Keycloak realm import provided
