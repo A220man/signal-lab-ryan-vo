@@ -66,7 +66,7 @@
     {
       "id": "auth-oidc",
       "title": "OIDC authentication with Keycloak",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Keycloak realm import provided",
         "Authorization code flow with PKCE",
