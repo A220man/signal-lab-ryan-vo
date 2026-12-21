@@ -56,7 +56,7 @@ Tests: `backend/tests/test_api.py::TestAuthAPI - login, callback, logout, me`, `
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Unified adapter interface
@@ -65,6 +65,10 @@ Acceptance:
 - Gemini generateContent adapter
 - Ollama adapter
 - Configurable via env, no hardcoded keys
+
+Implementation: `backend/app/services/llm_adapters/`, `backend/app/services/llm_service.py`, `backend/app/api/llm.py`
+
+Tests: `backend/tests/test_llm_adapters.py`
 
 ### ml-workflows — Three AI/ML workflows: anomaly detection, signal classification, denoising evaluation
 

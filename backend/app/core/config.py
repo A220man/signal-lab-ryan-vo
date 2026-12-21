@@ -25,8 +25,9 @@ class Settings(BaseSettings):
     keycloak_client_id: str = "signal-lab-backend"
     keycloak_client_secret: Optional[str] = None
     
-    llm_provider: Optional[str] = None
-    llm_model: Optional[str] = None
+    # LLM provider configuration
+    llm_provider: str = "openai"
+    llm_model: str = "gpt-4o-mini"
     llm_base_url: Optional[str] = None
     llm_api_key: Optional[str] = None
     

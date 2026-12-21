@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 2026-12-21 — LLM adapter integration
+
+- Added unified LLM adapter interface (`app/services/llm_adapters/`)
+- Added OpenAI-compatible adapter with `complete()` and `embed()` methods
+- Added `LLMService` for provider-agnostic LLM calls
+- Added `/api/llm/provider` and `/api/llm/complete` API endpoints
+- Updated `config.py` with `llm_provider`, `llm_model`, `llm_base_url`, `llm_api_key` settings
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
