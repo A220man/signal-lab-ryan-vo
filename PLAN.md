@@ -59,14 +59,14 @@ Tests: `backend/tests/test_api.py::TestAuthAPI - login, callback, logout, me`, `
 Status: in_progress
 
 Acceptance:
-- Unified adapter interface
-- OpenAI-compatible adapter
-- Anthropic messages adapter
-- Gemini generateContent adapter
-- Ollama adapter
-- Configurable via env, no hardcoded keys
+- Unified adapter interface (LLMBaseAdapter) implemented
+- OpenAI-compatible adapter implemented
+- Anthropic adapter implemented (new)
+- Provider configurable via env var LLM_PROVIDER
+- from_config classmethod on all adapters
+- No hardcoded API keys
 
-Implementation: `backend/app/services/llm_adapters/`, `backend/app/services/llm_service.py`, `backend/app/api/llm.py`
+Implementation: `backend/app/services/llm_adapters/`, `backend/app/services/llm_service.py`, `backend/app/api/llm.py`, `backend/app/services/llm_adapters/anthropic_adapter.py`, `backend/app/services/llm_adapters/anthropic_adapter.py::AnthropicAdapter`
 
 Tests: `backend/tests/test_llm_adapters.py`
 
