@@ -34,10 +34,16 @@ class LLMBaseAdapter(ABC):
         """Send messages to the LLM and return the response."""
 
     @abstractmethod
-    def embed(self, text: str, **kwargs: Any) -> List[float]:
-        """Return embeddings for the given text."""
-
-    @classmethod
-    @abstractmethod
     def from_config(cls, config: Dict[str, Any]) -> LLMBaseAdapter:
         """Instantiate the adapter from a configuration dict."""
+
+    def embed(self, text: str, **kwargs: Any) -> List[float]:
+        """Return embeddings for the given text.
+
+        Default implementation raises LLMAdapterError since not all providers
+        support embeddings. Override in concrete adapters that support this.
+        """
+        raise LLMAdapterError(
+            "Embeddings are not supported by this adapter. "
+            "Use a provider that supports embeddings or implement this method."
+        )
